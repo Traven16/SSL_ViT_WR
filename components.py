@@ -59,7 +59,7 @@ class TrainingModule(MappingModule):
         if not self.trained:
             raise RuntimeError("Ensure to train the module!")
         else:
-            super().__call__(docsets)
+            return super().__call__(docsets)
 
 class PipelineArgs():
     def __init__(self, dir_train_imgs, dir_test_imgs, dump_train, dump_test, dump) -> None:

@@ -144,6 +144,9 @@ class DC_Pipeline(Pipeline):
             None
         """
         print("Aggregating", savename)
+        # every aggregation starts from empty encodings (VLAD appends to an existing encoding)
+        EncToNone()(train_docset)
+        EncToNone()(test_docset)
         if isinstance(encoding, TrainingModule):
             # We load a subset of the descriptors of each training document. In the end, we remove them again
             # to keep file size small
@@ -173,7 +176,7 @@ class DC_Pipeline(Pipeline):
         
         # Load model
         checkpoint = self.model_args.checkpoint
-        checkpoint = torch.load(checkpoint, map_location='cpu')
+        checkpoint = torch.load(checkpoint, map_location='cpu', weights_only=False)
         if self.model_args.model_checkpoint_loadmode in ["dino", "swinv2"]:
         
             checkpoint_model = checkpoint["student"]
@@ -240,8 +243,7 @@ class DC_Pipeline(Pipeline):
                 
                 for m in    [mode for mode, cond in [
                                 ('cls', self.model_args.aggregate_cls), 
-                                ('fg', self.model_args.aggregate_fg), 
-                                ('all', self.model_args.aggregate_all)] 
+                                ('fg', self.model_args.aggregate_fg)] 
                             if cond]:
                                        
                     self._run_aggregation_helper(encoding, f"{m}_{encoding.__class__.__name__}", train_docset, test_docset, self.pargs.dump_train, self.pargs.dump_test, m)

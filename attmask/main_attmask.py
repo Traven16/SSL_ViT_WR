@@ -44,8 +44,6 @@ from kornia import morphology as morph
 from torch.utils.tensorboard import SummaryWriter
 from models.head import iBOTHead
 from loader import ImageFolderMask, ImageFolderInstance
-from evaluation.unsupervised.unsup_cls import eval_pred
-from evaluation.eval_knn import extract_features, knn_classifier
 
 def get_args_parser():
     parser = argparse.ArgumentParser('AttMask', add_help=False)
@@ -729,6 +727,9 @@ def train_one_epoch(student, teacher, teacher_without_ddp, ibot_loss, data_loade
 
 
 def knn_evaluation_pipeline(teacher, data_loader_train_knn, data_loader_val_knn, args):
+    # Optional online k-NN evaluation of the original AttMask code; not used for the paper and not
+    # called by default. It needs the `evaluation` package of https://github.com/gkakogeorgiou/attmask.
+    from evaluation.eval_knn import extract_features, knn_classifier
     teacher.eval()
     # ============ extract features... ============
     print("Extracting features for train set...")

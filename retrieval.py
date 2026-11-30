@@ -6,7 +6,6 @@ from sklearn.preprocessing import normalize
 import torch
 import numpy as np
 import logging
-from parmap import map as parmap
 from reranking.sgr import sgr_reranking
 from reranking.krnn import kRNN
 
@@ -177,6 +176,9 @@ class Retrieval():
         
         # Fit PCA
         for d in self.dims:
+            if d > min(train_encs.shape):
+                print(f"Skipping PCA with {d} dimensions: the training set gives at most {min(train_encs.shape)}")
+                continue
             pca = PCA(n_components=d, whiten=True)
             pca.fit(train_encs)
             train_encs_pca = pca.transform(train_encs)

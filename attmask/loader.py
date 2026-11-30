@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 from torchvision.datasets import ImageFolder
-from icdar2017loader import icdar2017patcher
+from docloader import icdar2017patcher
 
 class ImageFolderInstance(ImageFolder):
     def __getitem__(self, index):

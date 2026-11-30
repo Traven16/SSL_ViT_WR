@@ -21,11 +21,17 @@ Key Contributions:
 - Application of the AttMask technique for efficient representation learning.
 - Benchmarking results showing state-of-the-art performance on historical handwriting datasets.
 
+## Requirements
+
+Python 3.10 or newer with `torch`, `torchvision`, `timm`, `kornia`, `tensorboard`, `scikit-learn`, `scikit-image`, `opencv-python`, `joblib`, `tqdm`, `pandas` and `Pillow`. Feature extraction uses a GPU if one is available and otherwise runs on the CPU.
+
+The input images are expected to be binarized, and each file name must start with the writer id followed by `-` (as in the Historical-WI data, e.g. `1001-IMG_MAX_116403.jpg`).
+
 ## Training
 
 Our method builds on top of the AttMask framework, with only a few adjustments. The necessary code and modifications are included in the `attmask` folder.
 
-Training scripts can be found in `run.sh`. The script shows how to set up training for writer retrieval using our adjusted implementation.
+The training script is `attmask/run.sh` (run it from inside the `attmask` folder). It shows the settings used for the paper's model; set the data and output paths at its top.
 
 ### Notes:
 - We made slight changes to the default values in the AttMask code, particularly related to the location of training data. Ensure you update paths and parameters according to your setup.
@@ -33,7 +39,7 @@ Training scripts can be found in `run.sh`. The script shows how to set up traini
 
 ## Inference
 
-For inference, we provide an example script located in the root folder as `run.sh`. This script demonstrates how to apply the trained model for writer retrieval on unseen data.
+For inference, we provide an example script located in the root folder as `run.sh`. This script demonstrates how to apply the trained model for writer retrieval on unseen data. Set the checkpoint, the training and test image folders and an output folder at its top. Codebook and PCA are fitted on the training folder; the results are printed and written to `results.log` in the output folder.
 
 **Important:** This script is different from the training script found in the `attmask` folder.
 

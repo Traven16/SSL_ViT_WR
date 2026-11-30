@@ -1,8 +1,6 @@
 import argparse
 from pathlib import Path
 from pipeline import run_experiment
-import datetime
-import petname
 
 def bool_flag(s):
     """

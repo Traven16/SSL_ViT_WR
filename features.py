@@ -123,7 +123,8 @@ class PseudoTargetsKMeans(TrainingModule):
 
 class  FeatureExtraction():
     def __init__(self, model, d_patches, transf, dump, args):
-        self.model = model.cuda()
+        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        self.model = model.to(self.device)
         self.transforms = transf
         self.dir_cls = os.path.join(dump, "cls")
         self.dir_fg = os.path.join(dump, "fg")
@@ -173,7 +174,7 @@ class  FeatureExtraction():
         
         for i, (patches, page_ids) in tqdm(enumerate(dataloader), total=len(dataloader), desc=self.__class__.__name__):
                         
-                patches = patches.cuda()
+                patches = patches.to(self.device)
                 with torch.no_grad():
                     x, f = self.model.forward_features_all(patches, return_foreground = True)
                     
